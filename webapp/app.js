@@ -129,3 +129,97 @@ async function loadFeed() {
     });
   } catch (e) {}
 }
+
+
+async function load() {
+  try {
+    S = await api("/api/me", {});
+    renderTop();
+    renderCases();
+    renderInv();
+    loadFeed();
+  } catch (e) {
+    toast(e.message);
+  }
+}
+
+async function openCase(id, btn) {
+  btn.disabled = true;
+  try {
+    const r = await api("/api/open", { case_id: id });
+    $("me").textContent = r.reward.e;
+    $("mt").textContent = r.reward.name;
+    $("mr").textContent = r.reward.rarity;
+    $("modal").classList.remove("hidden");
+    if (tg.HapticFeedback) {
+      tg.HapticFeedback.notificationOccurred("success");
+    }
+    await load();
+  } catch (e) {
+    toast(e.message);
+    btn.disabled = false;
+  }
+}
+
+async function sell(id, btn) {
+  btn.disabled = true;
+  try {
+    const r = await api("/api/sell", { item_id: id });
+    toast("+" + r.sold + " tanga");
+    await load();
+  } catch (e) {
+    toast(e.message);
+    btn.disabled = false;
+  }
+}
+
+function openDeposit() {
+  if (!S) return;
+  const box = $("packs");
+  box.innerHTML = "";
+  $("deprate").textContent =
+    "To'lov Telegram Stars orqali. Tanga avtomatik qo'shiladi.";
+  S.packs.forEach((p) => {
+    const b = el("button", "pack");
+    b.appendChild(document.createTextNode("⭐ " + p.stars));
+    b.appendChild(el("small", "", "= " + p.coins + " 🪙"));
+    b.onclick = () => buy(p.stars);
+    box.appendChild(b);
+  });
+  $("dep").classList.remove("hidden");
+}
+
+async function buy(stars) {
+  try {
+    const r = await api("/api/invoice", { stars: stars });
+    tg.openInvoice(r.link, (status) => {
+      if (status === "paid") {
+        $("dep").classList.add("hidden");
+        toast("To'lov qabul qilindi ✅");
+        setTimeout(load, 1500);
+        setTimeout(load, 5000);
+      } else if (status === "failed") {
+        toast("To'lov amalga oshmadi");
+      }
+    });
+  } catch (e) {
+    toast(e.message);
+  }
+}
+
+document.querySelectorAll(".tab").forEach((b) => {
+  b.onclick = () => {
+    document.querySelectorAll(".tab")
+      .forEach((x) => x.classList.remove("on"));
+    b.classList.add("on");
+    tab = b.dataset.t;
+    if (S) renderCases();
+  };
+});
+
+$("mc").onclick = () => $("modal").classList.add("hidden");
+$("depc").onclick = () => $("dep").classList.add("hidden");
+$("plus").onclick = openDeposit;
+
+snow();
+load();
