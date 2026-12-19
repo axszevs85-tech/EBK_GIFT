@@ -1,0 +1,57 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:linear-gradient(180deg,#06142b,#0b2a4a 60%,#0a1d38);color:#fff;font-family:-apple-system,Roboto,sans-serif;min-height:100vh}
+#snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+#snow i{position:absolute;top:-30px;color:#d8f1ff;font-style:normal;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.app{position:relative;z-index:2;padding:14px;max-width:480px;margin:0 auto;padding-bottom:40px}
+.top{display:flex;align-items:center;gap:10px;background:#0e2442;border:1px solid #2f6aa8;border-radius:22px;padding:10px}
+.ava{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#7fe7ff,#3b8cff);display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:18px}
+.who{flex:1;min-width:0}
+.name{font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xpbar{height:8px;background:#1c3a63;border-radius:6px;margin-top:6px;overflow:hidden}
+.xpbar div{height:100%;background:linear-gradient(90deg,#7fe7ff,#3b8cff);width:0}
+.lvl{font-size:12px;color:#8fb8e8;margin-top:3px}
+.cur{display:flex;flex-direction:column;gap:5px}
+.pill{background:#16335a;border-radius:14px;padding:5px 10px;font-weight:bold;font-size:14px;text-align:right}
+.plus{width:44px;height:44px;border-radius:50%;padding:0;font-size:26px;background:linear-gradient(135deg,#7fe7ff,#3b8cff)}
+.banner{margin-top:12px;border-radius:18px;padding:14px;border:1px solid #4fa3e8;background:linear-gradient(120deg,#0e2a52,#1d5ba0)}
+.banner b{display:block;font-size:15px}
+.banner span{font-size:12px;color:#c4e4ff}
+h2{margin:20px 0 10px;font-size:18px}
+.tabs{display:flex;background:#0e2442;border:1px solid #2f6aa8;border-radius:20px;padding:5px;gap:5px}
+.tab{flex:1;background:none;border-radius:16px;padding:12px 4px;font-size:15px;font-weight:bold;color:#8fb8e8}
+.tab.on{background:linear-gradient(90deg,#4fc3ff,#3b6cff);color:#fff}
+button{background:linear-gradient(90deg,#4fc3ff,#3b6cff);color:#fff;border:none;border-radius:12px;padding:10px 16px;font-size:15px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
+.ghost{background:#16335a;margin-top:12px}
+.row{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}
+#cases{margin-top:12px}
+.case{min-width:200px;background:linear-gradient(145deg,#12396b,#0b2247);border:1px solid #3b8cd8;border-radius:18px;padding:14px;text-align:center}
+.case .ic{font-size:44px}
+.case .t{font-weight:bold;margin:4px 0}
+.case .c{color:#ffe08a;margin-bottom:8px;font-size:14px}
+.prev{font-size:20px;margin-bottom:10px;letter-spacing:2px}
+.chance{font-size:11px;color:#9cc4f0;margin-bottom:8px;text-align:left;white-space:pre-line}
+.feed{background:#0e2442;border:1px solid #2f6aa8;border-radius:18px;padding:10px}
+.fi{min-width:170px;display:flex;align-items:center;gap:8px;background:#16335a;border-radius:16px;padding:8px 10px}
+.fi .e{font-size:26px}
+.fi .n{font-size:13px;font-weight:bold;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fi .a{font-size:11px;color:#8fb8e8}
+.inv{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.item{background:#0e2442;border:2px solid #333;border-radius:14px;padding:10px;text-align:center;font-size:13px}
+.item .e{font-size:32px}
+.item .v{color:#ffe08a;margin:4px 0}
+.item button{padding:6px 12px;font-size:13px}
+.r-Oddiy{border-color:#6b88b3}.r-Noyob{border-color:#4fc3ff}
+.r-Epik{border-color:#c77dff}.r-Afsonaviy{border-color:#ffd24d}
+.empty{color:#7f9cc4;text-align:center;grid-column:1/-1;padding:10px}
+.note{font-size:11px;color:#7f9cc4;margin-top:12px;text-align:center}
+.modal{position:fixed;inset:0;background:rgba(0,10,30,.85);display:flex;align-items:center;justify-content:center;z-index:10}
+.mb{background:#0f2a4f;border:1px solid #3b8cd8;border-radius:22px;padding:24px;text-align:center;width:86%;max-width:340px}
+#me{font-size:76px}
+.mb p{color:#9cc4f0;margin:6px 0 14px;font-size:13px}
+.packs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pack{padding:12px 6px;line-height:1.4}
+.pack small{display:block;font-weight:normal;color:#e6f6ff}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#ff4d6d;padding:12px 20px;border-radius:12px;z-index:20}
+.hidden{display:none}
